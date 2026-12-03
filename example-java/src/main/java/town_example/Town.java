@@ -39,7 +39,9 @@ public class Town {
   /** Returns human-readable town information. */
   public String getInfo() {
     // FIX: Add pluralization and handle zero residents.
-    return this.name + " has " + this.residents + " residents.";
+    String residentText = this.residents == 1 ? "resident" : "residents";
+    String residentCountText = this.residents == 0 ? "no" : String.valueOf(this.residents);
+    return this.name + " has " + residentCountText + " " + residentText + ".";
   }
 
   /** Returns a string representation of the object. */
